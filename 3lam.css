@@ -6,6 +6,7 @@
   --paper:#faf9f5;
   --ink:#161616;
   --orange:#ff652f;
+  --orange-text:#e04a12; /* نسخة أغمق شوية للنص، عشان تقرا على الكريمي */
   --muted:#625d52;
   --line:#dcdad0;
   --pad:clamp(1.25rem,4vw,3rem);
@@ -96,12 +97,9 @@ h1{
   line-height:1.18;
   letter-spacing:-.02em;
 }
+/* الكلمة المميزة بلون مش خط تحت: الخط العربي نازل تحت السطر، والخط كان بيقطع الكلمة */
 h1 em{
-  font-style:normal;position:relative;white-space:nowrap;
-}
-h1 em::after{
-  content:"";position:absolute;inset-inline:-.04em;bottom:-.08em;height:.09em;
-  background:var(--orange);z-index:-1;
+  font-style:normal;color:var(--orange-text);white-space:nowrap;
 }
 
 .lede{

@@ -261,3 +261,16 @@ h1 em::after{
   font-size:.78rem;color:var(--muted);
 }
 .foot p{margin:0}
+
+/* ---------- حركة الظهور (بتتضاف بالجافاسكريبت بس) ---------- */
+.js-ready [data-reveal]{
+  opacity:0;transform:translateY(14px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+.js-ready [data-reveal].in-view{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  .js-ready [data-reveal]{opacity:1;transform:none}
+}

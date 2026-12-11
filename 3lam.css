@@ -53,6 +53,7 @@ a{color:inherit}
 .mark{
   display:inline-flex;align-items:center;gap:.5rem;
   text-decoration:none;font-weight:600;letter-spacing:-.01em;
+  white-space:nowrap;
 }
 .mark-dot{
   width:.55em;height:.55em;border-radius:50%;background:var(--orange);
@@ -99,8 +100,8 @@ h1 em{
   font-style:normal;position:relative;white-space:nowrap;
 }
 h1 em::after{
-  content:"";position:absolute;inset-inline:0;bottom:.06em;height:.32em;
-  background:var(--orange);opacity:.28;z-index:-1;
+  content:"";position:absolute;inset-inline:-.04em;bottom:-.08em;height:.09em;
+  background:var(--orange);z-index:-1;
 }
 
 .lede{
@@ -274,3 +275,15 @@ h1 em::after{
   *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
   .js-ready [data-reveal]{opacity:1;transform:none}
 }
+
+/* ---------- الموبايل: الشريط يفضل سطر واحد ---------- */
+@media (max-width:680px){
+  /* الأقسام تحت بعض على الموبايل، فقايمة التنقّل بتاخد مساحة من غير فايدة */
+  .nav{display:none}
+}
+@media (max-width:520px){
+  .mark-en{display:none}
+  .mark{font-size:.95rem}
+  .wa{padding:.45rem .85rem;font-size:.8rem}
+}
+.contact-meta a[dir="ltr"]{display:inline-block;unicode-bidi:isolate}

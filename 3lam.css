@@ -1,0 +1,131 @@
+/* 3lam.css — هوية زياد الشخصية.
+   الألوان كلها من قرار واحد: كريمي هادي، حبر قريب من الأسود، وبرتقالي واحد للحركة.
+   مفيش لون تالت مقصود، عشان الصفحة تفضل مقروءة على موبايل في شمس الشارع. */
+:root{
+  --cream:#f1f0ea;
+  --paper:#faf9f5;
+  --ink:#161616;
+  --orange:#ff652f;
+  --muted:#625d52;
+  --line:#dcdad0;
+  --pad:clamp(1.25rem,4vw,3rem);
+  --maxw:1120px;
+  --radius:2px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:"Alexandria",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-weight:400;
+  font-size:clamp(1rem,0.6vw + 0.9rem,1.0625rem);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+
+img{max-width:100%;display:block}
+
+a{color:inherit}
+
+.skip{
+  position:absolute;inset-inline-start:-9999px;top:0;z-index:99;
+  background:var(--ink);color:var(--cream);padding:.75rem 1rem;
+}
+.skip:focus{inset-inline-start:0}
+
+/* ---------- الشريط العلوي ---------- */
+.bar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:1rem;
+  padding:.9rem var(--pad);
+  background:color-mix(in srgb, var(--cream) 88%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid transparent;
+  transition:border-color .25s ease, padding .25s ease;
+}
+.bar.is-stuck{border-bottom-color:var(--line);padding-block:.6rem}
+
+.mark{
+  display:inline-flex;align-items:center;gap:.5rem;
+  text-decoration:none;font-weight:600;letter-spacing:-.01em;
+}
+.mark-dot{
+  width:.55em;height:.55em;border-radius:50%;background:var(--orange);
+  display:inline-block;transform:translateY(.1em);
+}
+.mark-en{
+  font-size:.75em;color:var(--muted);font-weight:400;
+  padding-inline-start:.5rem;border-inline-start:1px solid var(--line);
+}
+
+.nav{display:flex;gap:1.25rem;margin-inline-start:auto}
+.nav a{
+  text-decoration:none;font-size:.9rem;color:var(--muted);
+  padding-block:.25rem;border-bottom:2px solid transparent;
+}
+.nav a:hover,.nav a[aria-current]{color:var(--ink);border-bottom-color:var(--orange)}
+
+.wa{
+  text-decoration:none;font-size:.85rem;font-weight:500;
+  padding:.5rem 1rem;border:1px solid var(--ink);border-radius:100px;
+  transition:background .2s ease,color .2s ease;
+}
+.wa:hover{background:var(--ink);color:var(--cream)}
+
+/* ---------- الافتتاحية ---------- */
+.hero{
+  max-width:var(--maxw);margin:0 auto;
+  padding:clamp(2.5rem,7vw,6rem) var(--pad) clamp(2rem,5vw,4rem);
+}
+.eyebrow{
+  display:flex;align-items:center;gap:.6rem;
+  margin:0 0 1.5rem;font-size:.8rem;color:var(--muted);
+}
+.sq{width:.5rem;height:.5rem;background:var(--orange);display:inline-block}
+
+h1{
+  margin:0;
+  font-size:clamp(2.15rem,6.4vw,4.6rem);
+  font-weight:600;
+  line-height:1.18;
+  letter-spacing:-.02em;
+}
+h1 em{
+  font-style:normal;position:relative;white-space:nowrap;
+}
+h1 em::after{
+  content:"";position:absolute;inset-inline:0;bottom:.06em;height:.32em;
+  background:var(--orange);opacity:.28;z-index:-1;
+}
+
+.lede{
+  max-width:34rem;margin:1.75rem 0 0;
+  font-size:clamp(1rem,1.1vw + .8rem,1.2rem);
+  font-weight:300;color:#33312c;
+}
+
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{
+  text-decoration:none;font-weight:500;font-size:.95rem;
+  padding:.9rem 1.6rem;border-radius:var(--radius);
+  border:1px solid var(--ink);
+  transition:transform .18s ease,background .2s ease,color .2s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-ink{background:var(--ink);color:var(--cream)}
+.btn-ink:hover{background:#000}
+.btn-line{background:transparent}
+.btn-line:hover{background:var(--ink);color:var(--cream)}
+
+.facts{
+  display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;
+  list-style:none;margin:3rem 0 0;padding:1.25rem 0 0;
+  border-top:1px solid var(--line);
+  font-size:.85rem;color:var(--muted);
+}
+.facts b{color:var(--ink);font-weight:600}

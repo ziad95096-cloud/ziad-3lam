@@ -39,6 +39,9 @@ a{color:inherit}
 }
 .skip:focus{inset-inline-start:0}
 
+/* الشريط ثابت، فلما حد يدوس على لينك قسم في الموبايل العنوان كان بيتخبى وراه */
+section[id]{scroll-margin-top:4.75rem}
+
 /* ---------- الشريط العلوي ---------- */
 .bar{
   position:sticky;top:0;z-index:20;

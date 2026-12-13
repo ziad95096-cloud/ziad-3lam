@@ -200,6 +200,16 @@ h1 em{
 }
 .card-link:hover{color:var(--orange);border-bottom-color:var(--orange)}
 
+/* المطعم اللي لسه بيتعمل: مكان محجوز بحدود متقطعة، عشان يبان مقصود مش ناقص بالغلط */
+.card-soon{
+  margin-top:2.5rem;display:flex;gap:1.25rem;align-items:flex-start;
+  padding:1.4rem 1.5rem;border:1px dashed var(--line);background:var(--paper);
+}
+.card-soon .tag{flex:none;margin-inline-end:0;margin-top:.15rem}
+.card-soon h3{margin:0;font-size:1.1rem;font-weight:600}
+.card-soon .place{margin:.15rem 0 .5rem}
+.card-soon p{margin:0;color:var(--muted);font-weight:300;font-size:.95rem;max-width:38rem}
+
 /* ---------- عني ---------- */
 .about{max-width:var(--maxw);margin:0 auto;padding:clamp(2.5rem,6vw,5rem) var(--pad)}
 .label{
